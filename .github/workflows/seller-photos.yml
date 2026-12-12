@@ -30,7 +30,7 @@ jobs:
         run: |
           if grep -lq '^processPhotos: true' website/src/content/products/*/index.md; then echo "todo=1" >> "$GITHUB_OUTPUT"; else echo "Nothing to do."; fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.check.outputs.todo
         with:
           node-version: 22
