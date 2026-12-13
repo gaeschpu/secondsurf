@@ -1361,10 +1361,19 @@ async function loadVisits() {
 	$('visits-body').hidden = !data.configured;
 	if (!data.configured) return;
 	$('visits-time').textContent = `As of ${when(data.generated)}.`;
+	// Bots (search engines, AI crawlers, link previews, scrapers) are left out of all numbers; how many is shown separately.
+	const filtered = data.filtered !== false;
+	const note = $('visits-filter');
+	note.hidden = filtered && !data.truncated;
+	note.textContent = !filtered
+		? `Bots could not be filtered out (${data.filterError ?? 'Cloudflare gave no detail'}), so these numbers include them.`
+		: 'Very many bot visits: Cloudflare gave only part of the detail, so some days may be counted too low.';
+	const botShare = (p) => (p.pageViews + p.botPageViews ? Math.round((p.botPageViews / (p.pageViews + p.botPageViews)) * 100) : 0);
 	const cards = [
 		['Visitors today', count(data.today.visitors), `${count(data.today.pageViews)} page views`],
 		['Last 7 days', count(data.week.visitors), `visitors · ${count(data.week.pageViews)} page views`],
 		['Last 30 days', count(data.month.visitors), `visitors · ${count(data.month.pageViews)} page views`],
+		...(filtered ? [['Bots left out', count(data.month.botPageViews), `page views in 30 days (${botShare(data.month)} % of all) · today ${count(data.today.botPageViews)}`]] : []),
 		['Attacks blocked', count(data.month.threats), 'by Cloudflare, 30 days'],
 		['Served from cache', `${data.month.cached} %`, `${megabytes(data.month.bytes)} sent in 30 days`],
 	];
@@ -1382,14 +1391,14 @@ async function loadVisits() {
 		valueName: 'Visitors',
 		whole: true,
 		format: count,
-		data: data.days.map((d) => ({ label: short(d.date), title: day(d.date), value: d.visitors, rows: [['Page views', count(d.pageViews)]] })),
+		data: data.days.map((d) => ({ label: short(d.date), title: day(d.date), value: d.visitors, rows: [['Page views', count(d.pageViews)], ...(d.bots == null ? [] : [['Bot page views (left out)', count(d.bots)]])] })),
 	});
 	Charts.line($('visits-views'), {
 		name: 'Page views per day',
 		valueName: 'Page views',
 		whole: true,
 		format: count,
-		data: data.days.map((d) => ({ label: short(d.date), title: day(d.date), value: d.pageViews, rows: [['Visitors', count(d.visitors)]] })),
+		data: data.days.map((d) => ({ label: short(d.date), title: day(d.date), value: d.pageViews, rows: [['Visitors', count(d.visitors)], ...(d.bots == null ? [] : [['Bot page views (left out)', count(d.bots)]])] })),
 	});
 	const later = 'Not available (Cloudflare keeps this detail only on some plans).';
 	barRows($('visits-pages'), (data.pages ?? []).map((p) => [p.path, p.views, count(p.views)]), data.pages ? 'No page views in the last 24 hours.' : later);
@@ -1402,6 +1411,9 @@ async function loadVisits() {
 	} catch {}
 	barRows($('visits-countries'), data.countries.map((c) => [region(c.name), c.count, count(c.count)]), 'No data yet.');
 	barRows($('visits-browsers'), data.browsers.map((b) => [b.name, b.count, count(b.count)]), 'No data yet.');
+	$('visits-bots-section').hidden = !data.bots;
+	barRows($('visits-bots'), (data.bots ?? []).map((b) => [b.name, b.count, count(b.count)]), 'No bots in the last 30 days.');
+	$('visits-countries-hint').textContent = filtered ? 'Page views of people.' : 'Requests (page views plus pictures and files), so bigger numbers than visitors.';
 }
 
 async function loadStats() {

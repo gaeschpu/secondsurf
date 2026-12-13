@@ -163,7 +163,8 @@
 			<main id="visits-page" hidden>
 				<section>
 					<h1>Visits</h1>
-					<p class="hint">From Cloudflare, which sits in front of secondsurf.ch: no cookies, no extra script on the shop. <span id="visits-time"></span></p>
+					<p class="hint">From Cloudflare, which sits in front of secondsurf.ch: no cookies, no extra script on the shop. Bots (search engines, AI crawlers, link previews, scrapers) are left out. <span id="visits-time"></span></p>
+					<p id="visits-filter" class="hint" hidden></p>
 					<p id="visits-error" class="error" role="alert" hidden></p>
 					<div id="visits-setup" class="card setup" hidden>
 						<h2>Switch on the visitor numbers (once, about 5 minutes)</h2>
@@ -188,10 +189,15 @@
 						<h2>Came from · last 24 hours</h2>
 						<div id="visits-referrers" class="months names"></div>
 						<h2>Countries · 30 days</h2>
-						<p class="hint">Requests (page views plus pictures and files), so bigger numbers than visitors.</p>
+						<p id="visits-countries-hint" class="hint">Page views of people.</p>
 						<div id="visits-countries" class="months names"></div>
 						<h2>Browsers · 30 days</h2>
 						<div id="visits-browsers" class="months names"></div>
+						<div id="visits-bots-section" hidden>
+							<h2>Bots left out · 30 days</h2>
+							<p class="hint">Page views that are not counted above: known bots by their browser string, tools and scripts, outdated browser strings that scrapers use, and IPs that open more than 150 pages a day.</p>
+							<div id="visits-bots" class="months names"></div>
+						</div>
 					</div>
 				</section>
 			</main>
