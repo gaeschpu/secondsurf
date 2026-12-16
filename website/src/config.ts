@@ -78,7 +78,11 @@ export const CATEGORIES = [
 	{ id: 'hoodies', label: { de: 'Hoodies & Pullover', fr: 'Sweats & pulls', it: 'Felpe & maglioni', en: 'Hoodies & jumpers' } },
 	{ id: 'tees', label: { de: 'T-Shirts', fr: 'T-shirts', it: 'T-shirt', en: 'Tees' } },
 	{ id: 'longsleeves', label: { de: 'Longsleeves', fr: 'Manches longues', it: 'Maniche lunghe', en: 'Longsleeves' } },
+	{ id: 'shirts', label: { de: 'Hemden & Polos', fr: 'Chemises & polos', it: 'Camicie & polo', en: 'Shirts & polos' } },
 	{ id: 'jackets', label: { de: 'Jacken', fr: 'Vestes', it: 'Giacche', en: 'Jackets' } },
+	{ id: 'pants', label: { de: 'Hosen', fr: 'Pantalons', it: 'Pantaloni', en: 'Trousers' } },
+	{ id: 'shorts', label: { de: 'Shorts', fr: 'Shorts', it: 'Shorts', en: 'Shorts' } },
+	{ id: 'dresses', label: { de: 'Kleider', fr: 'Robes', it: 'Vestiti', en: 'Dresses' } },
 	{ id: 'boardshorts', label: { de: 'Boardshorts', fr: 'Boardshorts', it: 'Boardshort', en: 'Boardshorts' } },
 	{ id: 'swim', label: { de: 'Bikinis & Badehosen', fr: 'Bikinis & maillots', it: 'Bikini & costumi', en: 'Bikinis & swim' } },
 	{ id: 'wetsuits', label: { de: 'Neoprenanzüge', fr: 'Combinaisons', it: 'Mute', en: 'Wetsuits' } },
@@ -95,13 +99,13 @@ export const SEASONS = [
 		id: 'summer',
 		label: { de: 'Sommer', fr: 'Été', it: 'Estate', en: 'Summer' },
 		text: { de: 'Boardshorts, T-Shirts & Badesachen', fr: 'Boardshorts, t-shirts & maillots', it: 'Boardshort, t-shirt & costumi', en: 'Boardshorts, tees & swim' },
-		categories: ['boardshorts', 'tees', 'swim', 'headwear'],
+		categories: ['boardshorts', 'shorts', 'tees', 'shirts', 'dresses', 'swim', 'headwear'],
 	},
 	{
 		id: 'winter',
 		label: { de: 'Winter', fr: 'Hiver', it: 'Inverno', en: 'Winter' },
 		text: { de: 'Hoodies, Jacken & warme Layers', fr: 'Sweats, vestes & couches chaudes', it: 'Felpe, giacche & strati caldi', en: 'Hoodies, jackets & warm layers' },
-		categories: ['hoodies', 'longsleeves', 'jackets', 'wetsuits', 'headwear'],
+		categories: ['hoodies', 'longsleeves', 'jackets', 'pants', 'wetsuits', 'headwear'],
 	},
 ] as const satisfies readonly { id: string; label: Localized; text: Localized; categories: readonly string[] }[];
 
