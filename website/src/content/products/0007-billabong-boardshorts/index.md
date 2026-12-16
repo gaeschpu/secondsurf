@@ -21,4 +21,5 @@ photos:
   - ./7.jpg
 models: { women: [4, 5], men: [1, 2, 3] }
 drop: 1
+draft: true
 ---

@@ -22,4 +22,5 @@ photos:
 models: { women: [3, 4], men: [1, 2] }
 labels: [7]
 drop: 1
+draft: true
 ---

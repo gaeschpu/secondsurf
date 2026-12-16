@@ -11,4 +11,5 @@ photos:
   - ./1.jpg
 drop: 1
 seller: 2
+draft: true
 ---
