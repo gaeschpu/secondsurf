@@ -12,5 +12,4 @@ photos:
   - ./3.jpg
   - ./4.jpg
 drop: 2
-draft: true
 ---
