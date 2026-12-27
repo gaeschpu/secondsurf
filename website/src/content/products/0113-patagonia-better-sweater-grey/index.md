@@ -12,4 +12,5 @@ photos:
   - ./3.jpg
   - ./4.jpg
 drop: 2
+sold: true
 ---
